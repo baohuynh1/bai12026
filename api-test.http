@@ -1,0 +1,50 @@
+### Lấy toàn bộ user
+GET http://127.0.0.1:8080/users
+
+### 2. Tạo user mới
+POST http://localhost:8080/users
+Content-Type: application/json
+
+{ "name": "Nguyen Van A", "email": "a@example.com", "role": "member" }
+
+### 3. Lấy toàn bộ task
+GET http://localhost:8080/tasks
+
+### 4. Tạo task mới
+POST http://localhost:8080/tasks
+Content-Type: application/json
+
+{ "title": "Viet bao cao", "priority": "high" }
+
+### 5. Cập nhật trạng thái task id=1
+PATCH http://localhost:8080/tasks/1/status
+Content-Type: application/json
+
+{ "status": "done" }
+
+### 6. Cập nhật vai trò user id=1
+PATCH http://localhost:8080/users/1/role
+Content-Type: application/json
+
+{ "role": "admin" }
+
+### 7. Gắn task id=1 cho user id=1
+PATCH http://localhost:8080/tasks/1/assign
+Content-Type: application/json
+
+{ "userId": 1 }
+
+### 8. Tìm task priority=high
+GET http://localhost:8080/tasks?priority=high
+
+### 9. Tìm task priority=high của user id=1
+GET http://localhost:8080/tasks?priority=high&userId=1
+
+### 10. Liệt kê task của user id=1
+GET http://localhost:8080/users/1/tasks
+
+### 11. Xóa task id=1
+DELETE http://localhost:8080/tasks/1
+
+### 12. Xóa user id=1
+DELETE http://localhost:8080/users/1
